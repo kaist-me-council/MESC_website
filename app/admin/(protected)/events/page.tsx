@@ -423,7 +423,7 @@ export default function AdminEventsPage() {
           <CardContent className="space-y-4">
             <div className="space-y-2">
               <Label>행사명</Label>
-              <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="2024 신입생 OT" />
+              <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="신입생 OT" />
             </div>
             <div className="space-y-2">
               <Label>날짜</Label>

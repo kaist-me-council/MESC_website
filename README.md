@@ -1,41 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# KAIST 기계공학과 학생회 웹사이트
 
-## Getting Started
+라이브: https://mesc-website.vercel.app · 상태 확인: [`/api/health`](https://mesc-website.vercel.app/api/health)
 
-First, run the development server:
+Next.js 16 (App Router) · Prisma 7 + Turso(libSQL) · NextAuth v5 · Tailwind + shadcn/ui · Vercel
+
+## 처음 왔다면 이 순서로 읽기
+
+| 누구 | 문서 |
+|---|---|
+| 회장단 (계정을 넘겨받는 사람) | [ACCOUNT_HANDOVER.md](ACCOUNT_HANDOVER.md) — 구글 계정 하나에 호스팅·DB·백업이 전부 묶여 있다 |
+| 관리자 페이지만 쓰는 운영진 | [docs/manual/관리자-운영매뉴얼.md](docs/manual/관리자-운영매뉴얼.md) (PDF: `docs/manual/pdf/`) |
+| 학생 안내용 | [docs/manual/학생용-사용법.md](docs/manual/학생용-사용법.md) |
+| 코드를 고칠 개발자 | [docs/HANDOVER.md](docs/HANDOVER.md) → [AGENTS.md](AGENTS.md) (변경 이력) → [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) |
+
+## 로컬 실행
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install                 # prisma generate 자동 실행
+cp .env.example .env.local  # 값 채우기 (docs/HANDOVER.md §2)
+npm run dev                 # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 검사 (CI가 PR마다 같은 것을 돌린다)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm test            # scripts/*.test.mjs
+npm run typecheck
+npm run lint
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 배포
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## 인수인계 / 개발·운영 가이드
-
-다음 운영진/개발자를 위한 자세한 가이드는 **[docs/HANDOVER.md](docs/HANDOVER.md)** 를 읽어주세요. 큰 그림 + 자주 하는 작업 + 트러블슈팅 + 알려진 TODO 가 모두 정리되어 있습니다.
+`main`에 병합하면 프로덕션이 배포된다. **프리뷰 배포는 꺼져 있다** (`vercel.json` ignoreCommand). 병합 후 `npm run verify:deploy`로 라이브 커밋을 확인한다. 자세한 흐름과 사고 사례는 [docs/HANDOVER.md §3](docs/HANDOVER.md), DB를 처음부터 다시 만들 때는 [docs/DEPLOYMENT-first-setup.md](docs/DEPLOYMENT-first-setup.md).
 
 ## 환경 변수
 
-`.env.example` 을 참고하여 `.env.local` 을 생성합니다. Vercel 배포 시에는 동일한 키를 대시보드 **Settings → Environment Variables** 에 입력합니다.
+`.env.example`이 기준이다(`npm test`가 코드와 어긋나면 실패). Vercel에는 **Settings → Environment Variables**에 같은 키를 넣는다. `CRON_SECRET`은 백업 암호화 키이기도 하니 바꾸지 말 것 ([ACCOUNT_HANDOVER.md](ACCOUNT_HANDOVER.md)).
+
+## 보안
+
+[docs/security/](docs/security/) — 2026-06 감사 보고서와 남은 후속 작업.
 
 ## Google Drive 행사 사진 동기화
 
@@ -64,9 +68,3 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 - 폴더 안의 이미지(JPG/PNG/WebP/GIF 등) 만 자동 등록 (다른 파일은 무시)
 - 같은 폴더를 다시 동기화하면 **새로 추가된 사진만** 등록 (멱등성)
 - 기존에 직접 업로드한 Vercel Blob 사진과 **병행**해서 표시 가능
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

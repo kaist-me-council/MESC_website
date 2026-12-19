@@ -273,7 +273,7 @@ export async function ensureSubfolder(
   const existing = await findSubfolder(accessToken, parentId, name);
   if (existing) return existing;
   const created = await createFolder(accessToken, name, parentId);
-  await makePublic(accessToken, created.id).catch(() => {});
+  await makePublic(accessToken, created.id).catch((e) => console.error("[drive] 폴더 공개 설정 실패 — 학생에게 링크가 안 열릴 수 있음", created.id, e));
   return created.id;
 }
 

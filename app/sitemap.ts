@@ -51,7 +51,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.5,
       });
     }
-  } catch {
+  } catch (e) {
+    console.error("[sitemap] 동적 경로 조회 실패", e);
     // 무시: 정적 경로만으로 사이트맵 반환
   }
 
@@ -70,7 +71,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.6,
       });
     }
-  } catch {
+  } catch (e) {
+    console.error("[sitemap] 동적 경로 조회 실패", e);
     // 무시
   }
 
@@ -87,7 +89,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.5,
       });
     }
-  } catch {
+  } catch (e) {
+    console.error("[sitemap] 동적 경로 조회 실패", e);
     // 무시
   }
 

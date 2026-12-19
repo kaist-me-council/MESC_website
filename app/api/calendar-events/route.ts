@@ -14,6 +14,7 @@ async function fetchCalendarEvents(): Promise<CalendarEvent[]> {
   }
 
   if (!ICAL_URL) {
+    console.error("[calendar-events] NEXT_PUBLIC_ICAL_URL 미설정 — 캘린더가 비어 보입니다.");
     return [];
   }
 

@@ -44,7 +44,8 @@ export async function POST(req: Request) {
     });
 
     return NextResponse.json({ url: blob.url, width, height });
-  } catch {
+  } catch (e) {
+    console.error("[upload] 실패", e);
     return NextResponse.json({ error: "업로드 중 오류가 발생했습니다." }, { status: 500 });
   }
 }
