@@ -466,25 +466,6 @@ export function parseImportCsv(mode: string, text: string, hash: (sid: string) =
   return parseGenericOrdersCsv(text, hash);
 }
 
-// ---- 프리셋 ----
-export const PRESETS: Record<string, { data: Omit<Parameters<typeof prisma.campaign.create>[0]["data"], "options" | "orders">; options: { group: string | null; name: string; price: number; stock: number | null; order: number }[] }> = {
-  "tshirt-2026-spring": {
-    data: {
-      slug: "2026-spring-tshirt",
-      title: "2026 상반기 기계과 반팔티",
-      titleEn: "2026 Spring ME T-shirt",
-      kind: "goods",
-      enabled: true,
-      closesAt: new Date("2026-06-30T23:59:59+09:00"),
-      confirmEnabled: true,
-      confirmDeadline: new Date("2026-09-13T23:59:59+09:00"),
-      confirmNote: "상반기에 주문하신 반팔티를 받으셨는지 확인해 주세요. 못 받은 항목은 재고가 있으면 학생회실(N7)에서 드리고, 없으면 환불 또는 교환해 드립니다. 환불 계좌는 개별 연락으로 받습니다.",
-      confirmNoteEn: "Please confirm whether you received the T-shirt you ordered this spring. For missing items we hand them over at the council room (N7) if in stock; otherwise we refund or exchange. Refund details are collected individually.",
-    },
-    options: ["흰색", "검정"].flatMap((group, gi) => ["S", "M", "L", "XL", "2XL", "3XL", "4XL"].map((name, i) => ({ group, name, price: 0, stock: null, order: gi * 10 + i }))),
-  },
-};
-
 // ---- 관리자 body 파서 (app/api/admin/campaigns/*) ----
 export interface OptionInput {
   id?: number;

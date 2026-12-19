@@ -18,7 +18,8 @@ export async function GET() {
   let db: "ok" | "fail" = "ok";
   try {
     await prisma.$queryRaw`SELECT 1`;
-  } catch {
+  } catch (e) {
+    console.error("[health] DB ping 실패", e);
     db = "fail";
   }
 

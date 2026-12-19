@@ -88,6 +88,7 @@ export async function GET(req: Request) {
 
     return NextResponse.json({ ok: true, tables: tables.length, bytes: body.length, pathname: blob.pathname });
   } catch (err) {
+    console.error("[cron/backup] 백업·보유기간 정리 실패", err);
     return NextResponse.json(
       { ok: false, error: err instanceof Error ? err.message : String(err) },
       { status: 500 }

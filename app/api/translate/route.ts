@@ -36,7 +36,8 @@ export async function POST(req: NextRequest) {
       : "";
     if (!translated.trim()) throw new Error("empty result");
     return NextResponse.json({ text: translated });
-  } catch {
+  } catch (e) {
+    console.error("[translate] 실패", e);
     return NextResponse.json(
       { error: "자동 번역에 실패했습니다. 잠시 후 다시 시도하거나 직접 입력해주세요." },
       { status: 502 }

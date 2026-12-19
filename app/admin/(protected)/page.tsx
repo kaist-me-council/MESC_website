@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { list } from "@vercel/blob";
 import { ExternalLink, ShieldCheck } from "lucide-react";
 import { AdminGuide } from "@/components/admin-guide";
 import { ADMIN_GROUPS } from "@/lib/admin-menu";
@@ -19,13 +20,29 @@ async function todoCounts() {
       prisma.suggestion.count({ where: { reportCount: { gt: 0 }, hidden: false } }),
     ]);
     return { payment, unconfirmed, suggestions, reports: reportedPosts + reportedSuggestions };
-  } catch {
+  } catch (e) {
+    console.error("[admin] 대시보드 집계 실패", e);
     return null; // DB 조회 실패를 "0건"으로 위장하지 않는다
   }
 }
 
+/** 주간 백업 크론(/api/cron/backup)이 마지막으로 남긴 파일 시각. 개발자가 없어도 멈춘 걸 알아채게 한다. */
+async function lastBackupAt(): Promise<Date | null> {
+  try {
+    // ponytail: 주 1회라 1000개(약 19년) 안에서 끝난다
+    const { blobs } = await list({ prefix: "backups/", limit: 1000 });
+    return blobs.reduce<Date | null>((a, b) => (!a || b.uploadedAt > a ? b.uploadedAt : a), null);
+  } catch (e) {
+    console.error("[admin] 백업 목록 조회 실패", e);
+    return null;
+  }
+}
+
 export default async function AdminPage() {
-  const [session, todo] = await Promise.all([auth(), todoCounts()]);
+  const [session, todo, backupAt] = await Promise.all([auth(), todoCounts(), lastBackupAt()]);
+  // eslint-disable-next-line react-hooks/purity -- 서버 컴포넌트, 요청마다 한 번 계산
+  const backupDays = backupAt ? Math.floor((Date.now() - backupAt.getTime()) / 86_400_000) : null;
+  const backupStale = backupDays === null || backupDays > 10;
   const TODO = [
     { label: "입금 대기", n: todo?.payment, href: "/admin/campaigns" },
     { label: "수령 확인 미응답", n: todo?.unconfirmed, href: "/admin/campaigns" },
@@ -57,6 +74,13 @@ export default async function AdminPage() {
           ))}
         </div>
         {!todo && <p className="mt-2 text-xs text-destructive">집계를 불러오지 못했습니다. 새로고침해 주세요.</p>}
+        <p className={`mt-2 text-xs ${backupStale ? "text-destructive font-semibold" : "text-muted-foreground"}`}>
+          자동 백업(매주 월요일 새벽):{" "}
+          {backupAt
+            ? `${backupAt.toLocaleDateString("ko-KR", { timeZone: "Asia/Seoul" })} (${backupDays}일 전)`
+            : "기록을 찾지 못했습니다"}
+          {backupStale && " — 백업이 멈췄을 수 있습니다. HANDOVER 문서의 백업 항목을 확인하거나 개발 담당자에게 알려 주세요."}
+        </p>
       </section>
 
       <AdminGuide id="dashboard" title="관리자 시스템 안내">

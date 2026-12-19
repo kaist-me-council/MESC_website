@@ -1,3 +1,4 @@
+import { Prisma } from "@prisma/client";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
@@ -67,7 +68,10 @@ export async function POST(req: Request) {
       },
     });
     return NextResponse.json(course, { status: 201 });
-  } catch {
-    return NextResponse.json({ error: "이미 존재하는 과목코드입니다." }, { status: 409 });
+  } catch (e) {
+    if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2002")
+      return NextResponse.json({ error: "이미 존재하는 과목코드입니다." }, { status: 409 });
+    console.error("[courses] 생성 실패", e);
+    return NextResponse.json({ error: "저장 중 오류가 발생했습니다." }, { status: 500 });
   }
 }

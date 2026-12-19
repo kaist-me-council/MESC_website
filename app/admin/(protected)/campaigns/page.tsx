@@ -49,7 +49,6 @@ export default function AdminCampaignsPage() {
     router.push(`/admin/campaigns/${data.campaign?.id ?? data.id}`);
   }
   const create = () => title.trim() && slug.trim() && post({ title: title.trim(), slug: slug.trim().toLowerCase(), options: [] });
-  const preset = () => post({ preset: "tshirt-2026-spring" });
 
   return (
     <div className="py-6 max-w-5xl">
@@ -58,7 +57,6 @@ export default function AdminCampaignsPage() {
       <AdminGuide id="campaigns" title="학생회 이벤트 사용법">
         <ol className="list-decimal pl-5 space-y-1">
           <li><strong>새 캠페인</strong>: 제목과 주소(slug, 영문·숫자·하이픈)를 넣고 만들면 설정 화면으로 이동합니다. 공개 주소는 <code>/apply/주소</code>.</li>
-          <li><strong>상반기 반팔티(수령 확인용)</strong> 버튼은 이미 배부한 반팔티의 수령 확인 캠페인을 옵션 14개와 함께 만듭니다. 만든 뒤 신청 목록 탭 → 「주문 적재」에 배부 시트 CSV를 넣으세요.</li>
           <li>메일에는 <code>/apply/주소/confirm</code> 링크를 넣습니다. 구매자가 받았어요/못 받았어요를 답하면 신청 목록에 응답 뱃지가 붙습니다.</li>
           <li><strong>신청 목록 탭</strong>에서 여러 건을 체크해 입금 확인·입금 취소·수령 완료를 한 번에 처리하고, 미응답 필터 → <strong>이메일 복사</strong>로 독촉 메일 대상을 뽑습니다.</li>
           <li>구글폼 대신 쓰는 화면입니다. 학번은 해시로만 저장되어 관리자에게도 보이지 않습니다.</li>
@@ -70,17 +68,13 @@ export default function AdminCampaignsPage() {
         <CardContent className="grid gap-3 sm:grid-cols-[1fr_1fr_auto] items-end">
           <div className="space-y-1">
             <Label>제목</Label>
-            <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="예: 2026 하반기 반팔티 2차 구매" />
+            <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="예: 과잠 공동구매" />
           </div>
           <div className="space-y-1">
             <Label>주소 (slug)</Label>
-            <Input value={slug} onChange={(e) => setSlug(e.target.value.replace(/[^a-zA-Z0-9-]/g, ""))} placeholder="tshirt-2026-2" />
+            <Input value={slug} onChange={(e) => setSlug(e.target.value.replace(/[^a-zA-Z0-9-]/g, ""))} placeholder="jacket-order" />
           </div>
           <Button disabled={busy || !title.trim() || !slug.trim()} onClick={create}>만들기</Button>
-          <div className="sm:col-span-3 flex flex-wrap items-center gap-2 pt-1">
-            <Button size="sm" variant="outline" disabled={busy} onClick={preset}>상반기 반팔티(수령 확인용) 만들기</Button>
-            <span className="text-xs text-muted-foreground">주소 2026-spring-tshirt · 흰/검 × 7사이즈 · 수령 확인 켜짐 (마감은 설정 탭에서)</span>
-          </div>
           {err && <p className="text-sm text-destructive sm:col-span-3">{err}</p>}
         </CardContent>
       </Card>

@@ -52,7 +52,7 @@ npm run dev            # 개발 서버
 npm run build          # production 빌드 (libsql-migrate + next build)
 npm run typecheck      # tsc --noEmit
 npm test               # scripts/*.test.mjs 전부 실행
-npm run lint           # ESLint (※ 기존 오류 16건 남아 있음 — 아래 참고)
+npm run lint           # ESLint (오류 0건, CI 에서 실패하면 병합 차단)
 npm run verify:deploy  # 배포된 커밋이 로컬 HEAD 와 같은지 확인
 npx prisma studio      # DB GUI
 npx prisma migrate dev --name 변경_이름   # 로컬 마이그레이션 생성 (대화형)

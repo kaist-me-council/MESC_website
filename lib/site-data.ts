@@ -23,7 +23,8 @@ export const getFooterData = unstable_cache(
           ? links.map((l) => ({ label: l.label, labelEn: l.labelEn, url: l.url, icon: l.icon }))
           : FOOTER_FALLBACK.sns,
       };
-    } catch {
+    } catch (e) {
+      console.error("[footer-data] 조회 실패 — 기본 푸터로 표시", e);
       return FOOTER_FALLBACK;
     }
   },
