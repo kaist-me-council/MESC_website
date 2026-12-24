@@ -37,8 +37,11 @@ yarn-error.log*
 # vercel
 .vercel
 
-# claude code internal
+# claude code internal — 로컬 권한 기록·메모리에는 실행한 명령(비밀값 포함)이 남으므로 추적하지 않는다
 .claude/scheduled_tasks.lock
+.claude/settings.local.json
+.claude/projects/
+.understand-anything/
 .env.production
 
 # typescript
